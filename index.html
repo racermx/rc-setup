@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>RC Setup Master</title>
+    <style>
+        :root { --primary: #1a73e8; --success: #25D366; --bg: #f0f2f5; }
+        body { font-family: system-ui, -apple-system, sans-serif; background-color: var(--bg); padding: 10px; display: flex; flex-direction: column; align-items: center; margin: 0; }
+        .card { background: white; padding: 20px; border-radius: 25px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); max-width: 450px; width: 100%; box-sizing: border-box; }
+        h2 { color: var(--primary); text-align: center; font-size: 1.2rem; margin-bottom: 15px; text-transform: uppercase; letter-spacing: 1px; }
+        .input-group { margin-bottom: 12px; }
+        label { display: block; margin-bottom: 5px; font-weight: bold; font-size: 0.85rem; color: #555; }
+        select, input { width: 100%; padding: 14px; border: 1px solid #ddd; border-radius: 12px; font-size: 16px; background-color: #f9f9f9; box-sizing: border-box; -webkit-appearance: none; }
+        
+        .ref-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; margin: 15px 0; background: #fff; border-radius: 12px; overflow: hidden; border: 1px solid #eee; }
+        .ref-table th { background: #f1f3f4; padding: 12px; text-align: left; }
+        .ref-table td { padding: 12px; border-bottom: 1px solid #f1f1f1; }
+        
+        .result { padding: 15px; background-color: #e3f2fd; border-radius: 15px; border-left: 6px solid var(--primary); margin-top: 10px; }
+        .setup-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; text-align: center; }
+        .setup-item { background: #fff; padding: 10px; border-radius: 10px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
+        .val { font-weight: bold; color: var(--primary); display: block; font-size: 1rem; }
+        .tag { font-size: 0.6rem; color: #888; text-transform: uppercase; font-weight: bold; }
+        
+        .btn-wa { width: 100%; padding: 18px; border: none; border-radius: 15px; font-size: 16px; font-weight: bold; cursor: pointer; background-color: var(--success); color: white; margin-top: 20px; box-shadow: 0 4px 10px rgba(37, 211, 102, 0.3); }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h2>Registro de Carrera</h2>
+    
+    <div class="input-group">
+        <label>Circuito / Evento:</label>
+        <input type="text" id="track" placeholder="Nombre de la pista..." onchange="recomendarSetup()">
+    </div>
+
+    <div class="input-group">
+        <label>Fecha:</label>
+        <input type="date" id="date" onchange="recomendarSetup()">
+    </div>
+
+    <div class="input-group">
+        <label>Chasis:</label>
+        <select id="brand" onchange="recomendarSetup()">
+            <option value="mugen">Mugen Seiki (MBX8R)</option>
+            <option value="associated">Associated (RC8B4)</option>
+            <option value="xray">Xray (XB8)</option>
+            <option value="tlr">TLR (8ight-X)</option>
+            <option value="kyosho">Kyosho (MP10)</option>
+        </select>
+    </div>
+
+    <div class="input-group">
+        <label>Condiciones:</label>
+        <div style="display: flex; gap: 5px;">
+            <select id="car" onchange="recomendarSetup()" style="flex:1;">
+                <option value="buggy">Buggy</option>
+                <option value="truggy">Truggy</option>
+            </select>
+            <select id="temp" onchange="recomendarSetup()" style="flex:1;">
+                <option value="cold">Frío</option>
+                <option value="norm" selected>Normal</option>
+                <option value="hot">Calor</option>
+            </select>
+            <select id="tire" onchange="recomendarSetup()" style="flex:1;">
+                <option value="ss">SS</option>
+                <option value="s">S</option>
+                <option value="m" selected>M</option>
+                <option value="h">H</option>
+            </select>
+        </div>
+    </div>
+
+    <table class="ref-table">
+        <thead>
+            <tr><th>Ajuste</th><th>Del</th><th>Tras</th></tr>
+        </thead>
+        <tbody>
+            <tr><td>Altura</td><td id="refHtF">--</td><td id="refHtR">--</td></tr>
+            <tr><td>Downstop</td><td id="refDsF">--</td><td id="refDsR">--</td></tr>
+            <tr><td>Camber</td><td id="refCmF">--</td><td id="refCmR">--</td></tr>
+            <tr><td>Amort. (cSt)</td><td id="refShF" style="font-weight:bold; color:var(--primary);">--</td><td id="refShR">--</td></tr>
+        </tbody>
+    </table>
+
+    <div class="result">
+        <span class="tag">Diferenciales (cSt)</span>
+        <div class="setup-grid">
+            <div class="setup-item"><span class="tag">Del</span><span id="dfF" class="val">--</span></div>
+            <div class="setup-item"><span class="tag">Cen</span><span id="dfC" class="val">--</span></div>
+            <div class="setup-item"><span class="tag">Tras</span><span id="dfR" class="val">--</span></div>
+        </div>
+    </div>
+
+    <button class="btn-wa" onclick="enviarWhatsApp()">
+        ENVIAR A WHATSAPP
+    </button>
+</div>
+
+<script>
+document.getElementById('date').valueAsDate = new Date();
+let globalSetup = {};
+
+function recomendarSetup() {
+    const track = document.getElementById('track').value || "Pista Genérica";
+    const date = document.getElementById('date').value;
+    const brand = document.getElementById('brand').value;
+    const car = document.getElementById('car').value;
+    const temp = document.getElementById('temp').value;
+    const tire = document.getElementById('tire').value;
+    
+    let sf, sr, df, dc, dr, htF, htR, dsF, dsR;
+    let camF = -1.5, camR = -2.0;
+
+    switch(brand) {
+        case 'mugen': sf=500; sr=450; df=7000; dc=7000; dr=3000; htF=27; htR=28; dsF=104; dsR=122; break;
+        case 'associated': sf=450; sr=400; df=10000; dc=10000; dr=5000; htF=27; htR=27; dsF=102; dsR=120; break;
+        case 'xray': sf=550; sr=500; df=12000; dc=12000; dr=7000; htF=26; htR=27; dsF=103; dsR=123; break;
+        case 'tlr': sf=400; sr=350; df=15000; dc=15000; dr=10000; htF=28; htR=29; dsF=100; dsR=118; break;
+        case 'kyosho': sf=550; sr=500; df=5000; dc=5000; dr=3000; htF=28; htR=28; dsF=105; dsR=125; break;
+    }
+
+    if (car === "truggy") { sf+=150; sr+=150; df+=3000; dc+=5000; dr+=2000; htF+=8; htR+=10; dsF+=15; dsR+=20; }
+    if (temp === "cold") { sf-=50; sr-=50; df*=0.8; dc*=0.8; }
+    if (temp === "hot") { sf+=50; sr+=50; df*=1.2; dc*=1.3; }
+    if (tire === "ss") { sf+=50; sr+=50; }
+
+    globalSetup = { track, date, brand, car, temp, tire, sf, sr, df, dc, dr, htF, htR, dsF, dsR, camF, camR };
+
+    document.getElementById('refHtF').innerText = htF + "mm";
+    document.getElementById('refHtR').innerText = htR + "mm";
+    document.getElementById('refDsF').innerText = dsF + "mm";
+    document.getElementById('refDsR').innerText = dsR + "mm";
+    document.getElementById('refCmF').innerText = camF.toFixed(1) + "°";
+    document.getElementById('refCmR').innerText = camR.toFixed(1) + "°";
+    document.getElementById('refShF').innerText = sf;
+    document.getElementById('refShR').innerText = sr;
+    document.getElementById('dfF').innerText = Math.round(df).toLocaleString();
+    document.getElementById('dfC').innerText = Math.round(dc).toLocaleString();
+    document.getElementById('dfR').innerText = Math.round(dr).toLocaleString();
+}
+
+function enviarWhatsApp() {
+    const s = globalSetup;
+    const msg = `🏁 *SETUP REPORT*%0A` +
+                `🏟️ *Pista:* ${s.track}%0A` +
+                `📅 *Fecha:* ${s.date}%0A` +
+                `🏎️ *Marca:* ${s.brand.toUpperCase()}%0A%0A` +
+                `📐 *GEOM:* H:${s.htF}/${s.htR} | DS:${s.dsF}/${s.dsR}%0A` +
+                `🧪 *AMORT:* ${s.sf}/${s.sr} cSt%0A` +
+                `⚙️ *DIFFS:* ${Math.round(s.df)}|${Math.round(s.dc)}|${Math.round(s.dr)}%0A` +
+                `🛞 *Goma:* ${s.tire.toUpperCase()} | 🌡️ ${s.temp}`;
+    window.open(`https://api.whatsapp.com/send?text=${msg}`, '_blank');
+}
+recomendarSetup();
+</script>
+</body>
+</html>
