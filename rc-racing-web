@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RC Racing News - El Portal del Radiocontrol</title>
+    <!-- Incluyendo Tailwind CSS para los estilos -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Fuente deportiva -->
+    <link href="https://fonts.googleapis.com/css2?family=Teko:wght@400;600;700&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+    <!-- Iconos Phosphor -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f3f4f6; /* bg-gray-100 */
+        }
+        h1, h2, h3, h4, .font-teko {
+            font-family: 'Teko', sans-serif;
+            text-transform: uppercase;
+        }
+        /* Color principal: Rojo Racing */
+        .text-rc-red { color: #e63946; }
+        .bg-rc-red { background-color: #e63946; }
+        .border-rc-red { border-color: #e63946; }
+        .hover-bg-rc-red:hover { background-color: #d62828; }
+        
+        /* Efecto parallax sencillo para el header */
+        .hero-bg {
+            background-image: linear-gradient(rgba(17, 24, 39, 0.8), rgba(17, 24, 39, 0.8)), url('https://images.unsplash.com/photo-1596489370014-996160533036?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+    </style>
+</head>
+<body class="text-gray-800 antialiased flex flex-col min-h-screen">
+
+    <!-- Header / Nav -->
+    <header class="bg-gray-900 text-white shadow-lg sticky top-0 z-50">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex items-center">
+                    <a href="#" class="flex items-center gap-2">
+                        <i class="ph ph-car-profile text-3xl text-rc-red"></i>
+                        <span class="font-teko text-2xl font-bold tracking-wider">RC<span class="text-rc-red">RACING</span></span>
+                    </a>
+                </div>
+
+                <!-- Menú de Navegación (Desktop) -->
+                <nav class="hidden md:flex space-x-8">
+                    <a href="#" class="text-gray-300 hover:text-white px-3 py-2 rounded-md text-sm font-medium transition-colors border-b-2 border-transparent hover:border-rc-red">Inicio</a>
+                    <a href="#noticias" class="text-gray-300 hover:text-white px-3 py-2 rounded-md text-sm font-medium transition-colors border-b-2 border-transparent hover:border-rc-red">Noticias RC</a>
+                    <a href="#competiciones" class="text-gray-300 hover:text-white px-3 py-2 rounded-md text-sm font-medium transition-colors border-b-2 border-transparent hover:border-rc-red">Competiciones</a>
+                    <a href="#novedades" class="text-gray-300 hover:text-white px-3 py-2 rounded-md text-sm font-medium transition-colors border-b-2 border-transparent hover:border-rc-red">Hobby & Reviews</a>
+                </nav>
+
+                <!-- Botón de Búsqueda -->
+                <div class="hidden md:flex items-center">
+                    <button class="text-gray-300 hover:text-white p-2">
+                        <i class="ph ph-magnifying-glass text-xl"></i>
+                    </button>
+                </div>
+
+                <!-- Botón Menú Móvil -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-gray-300 hover:text-white focus:outline-none p-2">
+                        <i class="ph ph-list text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Menú Móvil (Oculto por defecto) -->
+        <div id="mobile-menu" class="md:hidden hidden bg-gray-800">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="#" class="text-gray-300 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Inicio</a>
+                <a href="#noticias" class="text-gray-300 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Noticias RC</a>
+                <a href="#competiciones" class="text-gray-300 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Competiciones</a>
+                <a href="#novedades" class="text-gray-300 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Hobby & Reviews</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero-bg text-white py-32 relative">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+            <span class="inline-block py-1 px-3 rounded-full bg-rc-red text-xs font-bold uppercase tracking-wider mb-4 shadow-md">Última Hora</span>
+            <h1 class="text-5xl md:text-7xl font-bold mb-6 text-shadow-lg tracking-wide">
+                LA ADRENALINA A <span class="text-rc-red">ESCALA</span>
+            </h1>
+            <p class="text-xl md:text-2xl text-gray-300 mb-10 max-w-2xl mx-auto font-light">
+                Tu fuente #1 de noticias, resultados de competiciones y las últimas novedades en el mundo del automodelismo radiocontrol.
+            </p>
+            <div class="flex flex-col sm:flex-row justify-center gap-4">
+                <a href="#noticias" class="bg-rc-red hover-bg-rc-red text-white font-bold py-3 px-8 rounded-md transition-colors text-lg font-teko tracking-wider shadow-lg">Leer Noticias</a>
+                <a href="#competiciones" class="bg-transparent border-2 border-white hover:bg-white hover:text-gray-900 text-white font-bold py-3 px-8 rounded-md transition-colors text-lg font-teko tracking-wider shadow-lg">Ver Calendario</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="flex-grow container mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            
+            <!-- Columna Izquierda / Central: Noticias -->
+            <div class="lg:col-span-2 space-y-10">
+                
+                <!-- Sección Noticias RC -->
+                <section id="noticias">
+                    <div class="flex items-center gap-3 mb-6 border-b-2 border-gray-200 pb-2">
+                        <i class="ph-fill ph-newspaper text-3xl text-rc-red"></i>
+                        <h2 class="text-3xl font-bold text-gray-900">Últimas Noticias</h2>
+                    </div>
+
+                    <div class="grid gap-6">
+                        <!-- Noticia Destacada -->
+                        <article class="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-xl transition-shadow group flex flex-col sm:flex-row">
+                            <div class="sm:w-2/5 overflow-hidden">
+                                <img src="https://images.unsplash.com/photo-1594834749740-74b3f6960b71?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Coche RC Buggy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                            </div>
+                            <div class="p-6 sm:w-3/5 flex flex-col justify-between">
+                                <div>
+                                    <div class="flex items-center gap-2 mb-2">
+                                        <span class="text-xs font-semibold text-rc-red uppercase tracking-wider">Competición</span>
+                                        <span class="text-gray-400 text-xs">• Hace 2 horas</span>
+                                    </div>
+                                    <a href="#" class="block">
+                                        <h3 class="text-2xl font-bold text-gray-900 mb-2 group-hover:text-rc-red transition-colors">Nuevo récord en pista de tierra durante el Campeonato Nacional 1/8 TT</h3>
+                                    </a>
+                                    <p class="text-gray-600 text-sm mb-4">El piloto revelación de la temporada ha logrado rebajar en 2 segundos el tiempo de vuelta rápida en la final del domingo, utilizando el nuevo chasis aerodinámico.</p>
+                                </div>
+                                <div>
+                                    <a href="#" class="text-rc-red font-semibold text-sm hover:underline flex items-center gap-1">
+                                        Leer artículo completo <i class="ph ph-arrow-right"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </article>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                            <!-- Noticia Secundaria 1 -->
+                            <article class="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-lg transition-shadow group">
+                                <div class="h-48 overflow-hidden">
+                                    <img src="https://images.unsplash.com/photo-1547395027-e4358f2c51eb?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Emisora RC" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                                </div>
+                                <div class="p-5">
+                                    <div class="flex items-center gap-2 mb-2">
+                                        <span class="text-xs font-semibold text-blue-600 uppercase tracking-wider">Tecnología</span>
+                                    </div>
+                                    <a href="#" class="block">
+                                        <h3 class="text-xl font-bold text-gray-900 mb-2 leading-tight group-hover:text-rc-red transition-colors">Llega el nuevo protocolo de transmisión de baja latencia</h3>
+                                    </a>
+                                    <p class="text-gray-600 text-sm mb-3 line-clamp-2">Las nuevas emisoras de gama alta incorporan un chip que promete reducir la latencia a menos de 2ms.</p>
+                                </div>
+                            </article>
+
+                            <!-- Noticia Secundaria 2 -->
+                            <article class="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-lg transition-shadow group">
+                                <div class="h-48 overflow-hidden bg-gray-200 flex items-center justify-center">
+                                     <!-- Placeholder if no image -->
+                                    <img src="https://placehold.co/600x400/1f2937/ffffff?text=Chasis+Touring+1/10" alt="Chasis Touring" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                                </div>
+                                <div class="p-5">
+                                    <div class="flex items-center gap-2 mb-2">
+                                        <span class="text-xs font-semibold text-green-600 uppercase tracking-wider">Review</span>
+                                    </div>
+                                    <a href="#" class="block">
+                                        <h3 class="text-xl font-bold text-gray-900 mb-2 leading-tight group-hover:text-rc-red transition-colors">Analizamos el nuevo chasis Touring 1/10 eléctrico</h3>
+                                    </a>
+                                    <p class="text-gray-600 text-sm mb-3 line-clamp-2">Ponemos a prueba el esperado modelo en circuito de asfalto. ¿Vale la pena la actualización?</p>
+                                </div>
+                            </article>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Sección Novedades / Hobby -->
+                <section id="novedades">
+                    <div class="flex items-center gap-3 mb-6 border-b-2 border-gray-200 pb-2">
+                        <i class="ph-fill ph-wrench text-3xl text-gray-700"></i>
+                        <h2 class="text-3xl font-bold text-gray-900">Novedades del Hobby</h2>
+                    </div>
+                    
+                    <div class="bg-white rounded-lg shadow-md p-6">
+                        <div class="space-y-6">
+                            <!-- Novedad Item -->
+                            <div class="flex gap-4 items-start border-b border-gray-100 pb-4 last:border-0 last:pb-0">
+                                <div class="w-24 h-24 flex-shrink-0 bg-gray-100 rounded-md overflow-hidden">
+                                     <img src="https://placehold.co/100x100/e63946/ffffff?text=Motor+B" alt="Motor Brushless" class="w-full h-full object-cover">
+                                </div>
+                                <div>
+                                    <h4 class="text-lg font-bold text-gray-800 hover:text-rc-red cursor-pointer">Nueva línea de motores Brushless Sensored</h4>
+                                    <p class="text-sm text-gray-600 mt-1 mb-2">Ideales para categorías Stock, prometen mayor eficiencia y menor temperatura de funcionamiento.</p>
+                                    <span class="text-xs text-gray-500"><i class="ph ph-calendar-blank"></i> 15 Mayo, 2026</span>
+                                </div>
+                            </div>
+                            
+                            <!-- Novedad Item -->
+                            <div class="flex gap-4 items-start border-b border-gray-100 pb-4 last:border-0 last:pb-0">
+                                <div class="w-24 h-24 flex-shrink-0 bg-gray-100 rounded-md overflow-hidden">
+                                     <img src="https://placehold.co/100x100/3b82f6/ffffff?text=Lipo" alt="Baterías LiPo" class="w-full h-full object-cover">
+                                </div>
+                                <div>
+                                    <h4 class="text-lg font-bold text-gray-800 hover:text-rc-red cursor-pointer">Baterías Graphene de última generación</h4>
+                                    <p class="text-sm text-gray-600 mt-1 mb-2">Packs de 2S y 4S con tasas de descarga reales de 120C para competición extrema.</p>
+                                    <span class="text-xs text-gray-500"><i class="ph ph-calendar-blank"></i> 12 Mayo, 2026</span>
+                                </div>
+                            </div>
+
+                             <!-- Novedad Item -->
+                             <div class="flex gap-4 items-start border-b border-gray-100 pb-4 last:border-0 last:pb-0">
+                                <div class="w-24 h-24 flex-shrink-0 bg-gray-100 rounded-md overflow-hidden">
+                                     <img src="https://placehold.co/100x100/10b981/ffffff?text=Herramientas" alt="Set herramientas" class="w-full h-full object-cover">
+                                </div>
+                                <div>
+                                    <h4 class="text-lg font-bold text-gray-800 hover:text-rc-red cursor-pointer">Set de herramientas de titanio ultraligero</h4>
+                                    <p class="text-sm text-gray-600 mt-1 mb-2">Para el mecánico exigente, un set completo que no añade peso a tu caja de pit.</p>
+                                    <span class="text-xs text-gray-500"><i class="ph ph-calendar-blank"></i> 10 Mayo, 2026</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+
+            <!-- Columna Derecha: Sidebar -->
+            <aside class="space-y-8">
+                
+                <!-- Próximas Competiciones -->
+                <div id="competiciones" class="bg-gray-900 rounded-lg shadow-md p-6 text-white">
+                    <div class="flex items-center justify-between mb-4 border-b border-gray-700 pb-2">
+                        <div class="flex items-center gap-2">
+                            <i class="ph-fill ph-flag-checkered text-2xl text-white"></i>
+                            <h3 class="text-2xl font-bold">Calendario RC</h3>
+                        </div>
+                        <a href="#" class="text-xs text-gray-400 hover:text-white uppercase tracking-wider">Ver todo</a>
+                    </div>
+                    
+                    <ul class="space-y-4">
+                        <li class="flex gap-3 items-start bg-gray-800 p-3 rounded-md border-l-4 border-rc-red hover:bg-gray-700 transition-colors cursor-pointer">
+                            <div class="flex flex-col items-center justify-center bg-gray-900 rounded p-2 min-w-[50px]">
+                                <span class="text-xs text-gray-400 uppercase">May</span>
+                                <span class="text-lg font-bold text-white leading-none">15</span>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-sm text-white">Open Internacional 1/8 Buggy</h4>
+                                <p class="text-xs text-gray-400"><i class="ph ph-map-pin mr-1"></i> Circuito La Poma</p>
+                            </div>
+                        </li>
+                        <li class="flex gap-3 items-start bg-gray-800 p-3 rounded-md border-l-4 border-blue-500 hover:bg-gray-700 transition-colors cursor-pointer">
+                            <div class="flex flex-col items-center justify-center bg-gray-900 rounded p-2 min-w-[50px]">
+                                <span class="text-xs text-gray-400 uppercase">May</span>
+                                <span class="text-lg font-bold text-white leading-none">22</span>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-sm text-white">Campeonato Regional 1/10 Touring</h4>
+                                <p class="text-xs text-gray-400"><i class="ph ph-map-pin mr-1"></i> Club RC Asfalto</p>
+                            </div>
+                        </li>
+                        <li class="flex gap-3 items-start bg-gray-800 p-3 rounded-md border-l-4 border-green-500 hover:bg-gray-700 transition-colors cursor-pointer">
+                            <div class="flex flex-col items-center justify-center bg-gray-900 rounded p-2 min-w-[50px]">
+                                <span class="text-xs text-gray-400 uppercase">Jun</span>
+                                <span class="text-lg font-bold text-white leading-none">05</span>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-sm text-white">Encuentro Crawler & Escala</h4>
+                                <p class="text-xs text-gray-400"><i class="ph ph-map-pin mr-1"></i> Bosque Central</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Banner Publicitario (Mock) -->
+                <div class="bg-gray-200 rounded-lg shadow-sm h-64 flex flex-col items-center justify-center p-4 border border-gray-300 text-center relative overflow-hidden group">
+                    <div class="absolute inset-0 bg-rc-red opacity-10 group-hover:opacity-20 transition-opacity"></div>
+                    <i class="ph ph-shopping-cart text-4xl text-gray-500 mb-2"></i>
+                    <h4 class="font-teko text-2xl font-bold text-gray-800">Tienda RC Patrocinadora</h4>
+                    <p class="text-sm text-gray-600 mb-4">Encuentra los mejores repuestos y kits aquí.</p>
+                    <button class="bg-gray-800 text-white text-sm px-4 py-2 rounded font-bold hover:bg-black transition-colors relative z-10">Visitar Tienda</button>
+                    <span class="absolute top-2 right-2 text-[10px] text-gray-400">ANUNCIO</span>
+                </div>
+
+                <!-- Video Destacado -->
+                <div class="bg-white rounded-lg shadow-md p-6">
+                    <h3 class="text-xl font-bold text-gray-900 mb-4 font-teko">Video de la Semana</h3>
+                    <div class="relative pb-[56.25%] h-0 rounded-md overflow-hidden bg-black group cursor-pointer">
+                        <!-- Placeholder for video -->
+                        <img src="https://images.unsplash.com/photo-1596489370014-996160533036?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Video Thumbnail" class="absolute top-0 left-0 w-full h-full object-cover opacity-70 group-hover:opacity-100 transition-opacity">
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <div class="w-12 h-12 bg-rc-red rounded-full flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform">
+                                <i class="ph-fill ph-play text-white text-xl"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-sm text-gray-800 font-semibold mt-3">Resumen de la Final A - Campeonato Mundial 1/8 Buggy</p>
+                </div>
+
+                <!-- Suscripción al Newsletter -->
+                <div class="bg-rc-red rounded-lg shadow-md p-6 text-white text-center">
+                    <i class="ph ph-envelope-simple-open text-4xl mb-2"></i>
+                    <h3 class="text-2xl font-bold font-teko mb-2">No te pierdas nada</h3>
+                    <p class="text-sm text-red-100 mb-4">Suscríbete a nuestro boletín para recibir noticias y ofertas en tu correo.</p>
+                    <form class="flex flex-col gap-2">
+                        <input type="email" placeholder="Tu correo electrónico" class="px-3 py-2 rounded text-gray-900 w-full text-sm focus:outline-none focus:ring-2 focus:ring-gray-900">
+                        <button type="button" class="bg-gray-900 hover:bg-black text-white font-bold py-2 rounded transition-colors text-sm">Suscribirme</button>
+                    </form>
+                </div>
+
+            </aside>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white pt-12 pb-8 border-t-4 border-rc-red">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+                <div class="col-span-1 md:col-span-1">
+                    <div class="flex items-center gap-2 mb-4">
+                        <i class="ph ph-car-profile text-3xl text-rc-red"></i>
+                        <span class="font-teko text-2xl font-bold tracking-wider">RC<span class="text-rc-red">RACING</span></span>
+                    </div>
+                    <p class="text-gray-400 text-sm">El portal líder en noticias, novedades y cobertura de competiciones de automodelismo radiocontrol a nivel nacional e internacional.</p>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-bold font-teko mb-4 border-b border-gray-700 pb-1">Secciones</h4>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li><a href="#" class="hover:text-rc-red transition-colors">Inicio</a></li>
+                        <li><a href="#noticias" class="hover:text-rc-red transition-colors">Noticias</a></li>
+                        <li><a href="#competiciones" class="hover:text-rc-red transition-colors">Calendario de Carreras</a></li>
+                        <li><a href="#novedades" class="hover:text-rc-red transition-colors">Novedades y Reviews</a></li>
+                        <li><a href="#" class="hover:text-rc-red transition-colors">Galería de Fotos</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-lg font-bold font-teko mb-4 border-b border-gray-700 pb-1">Categorías RC</h4>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li><a href="#" class="hover:text-white transition-colors">1/8 TT Gas & Eco</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">1/10 Touring Pista</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Crawlers & Escala</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Mini-Z</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-lg font-bold font-teko mb-4 border-b border-gray-700 pb-1">Síguenos</h4>
+                    <div class="flex gap-4">
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-rc-red transition-colors text-xl">
+                            <i class="ph-fill ph-facebook-logo"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-rc-red transition-colors text-xl">
+                            <i class="ph-fill ph-instagram-logo"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-rc-red transition-colors text-xl">
+                            <i class="ph-fill ph-youtube-logo"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-rc-red transition-colors text-xl">
+                            <i class="ph-fill ph-twitter-logo"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 pt-8 mt-8 text-center text-sm text-gray-500">
+                <p>&copy; 2026 RC Racing News. Todos los derechos reservados. Diseñado para entusiastas del RC.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Script simple para el menú móvil -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const btn = document.getElementById('mobile-menu-btn');
+            const menu = document.getElementById('mobile-menu');
+
+            btn.addEventListener('click', () => {
+                menu.classList.toggle('hidden');
+            });
+        });
+    </script>
+</body>
+</html>
